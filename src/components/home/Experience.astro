@@ -1,0 +1,458 @@
+---
+import {getImage, Picture} from 'astro:assets';
+import type {GetImageResult} from 'astro';
+import {getRoutePath, type Locale} from '../../data/routes';
+import {
+  CHANNEL_LOGOS,
+  COMMAND_CENTER_PILLS,
+  EXPERIENCE_BAG_LOGO,
+  EXPERIENCE_BAND_IMAGE,
+  EXPERIENCE_COPY,
+  EXPERIENCE_MOBILE_BG,
+  EXPERIENCE_STORE_POSTER,
+  EXPERIENCE_STORE_VIDEO,
+  ORBIT_GHOST_TILES,
+  ORBIT_LOGO_TILES,
+  type ChannelLogoKey,
+} from '../../data/home/experience';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = EXPERIENCE_COPY[locale];
+
+const optimizedLogos = Object.fromEntries(
+  await Promise.all(
+    (Object.keys(CHANNEL_LOGOS) as ChannelLogoKey[]).map(async key => {
+      const src = CHANNEL_LOGOS[key];
+      const [avif, webp] = await Promise.all([
+        getImage({src, format: 'avif', widths: [48, 96], quality: 80}),
+        getImage({src, format: 'webp', widths: [48, 96], quality: 80}),
+      ]);
+      return [key, {avif, webp}] as const;
+    }),
+  ),
+) as Record<ChannelLogoKey, {avif: GetImageResult; webp: GetImageResult}>;
+
+const commandCenterVideoPills = COMMAND_CENTER_PILLS.filter(
+  (
+    p,
+  ): p is typeof p & {
+    videoIndex: number;
+    poster: NonNullable<typeof p.poster>;
+    sources: NonNullable<typeof p.sources>;
+  } =>
+    p.videoIndex !== undefined &&
+    p.poster !== undefined &&
+    p.sources !== undefined,
+);
+---
+
+<section
+  class="grid gap-y-2xl grid-cols-full pb-2xl bg-section-dark-bg text-section-dark-text pt-2xl"
+  data-section-name="experience"
+  data-component-name="home-experience-section"
+  data-mode="dark"
+  data-exp-root
+>
+  <div class="container min-w-0">
+    <h3 class="text-theme-content richtext text-t2 text-balance pb-2xl font-light">
+      {copy.headingLine1}
+      <br class="hidden md:block" /> {copy.headingLine2}
+    </h3>
+
+    <div class="sm:max-lg:-me-margin sm:max-lg:pe-margin sm:max-lg:overflow-x-auto sm:max-lg:overflow-y-hidden sm:max-lg:snap-x sm:max-lg:snap-mandatory no-scrollbar">
+      <div
+        data-exp-grid
+        class="uc-card-row group/uc @container flex flex-col rtl:[--uc-dir:-1] [--uc-band:62.5cqw] [--uc-ring:76cqw] [--uc-unit:calc(var(--uc-band)/440)] sm:relative sm:grid sm:gap-x-0 sm:max-lg:[--uc-card-w:min(calc((100vw-var(--margin)-16px)/1.25),675px)] sm:max-lg:grid-cols-[var(--uc-card-w)_16px_var(--uc-card-w)_16px_var(--uc-card-w)] sm:max-lg:[--uc-background-height:calc(var(--uc-card-w)*0.74)] sm:[--uc-band:var(--uc-background-height)] sm:[--uc-ring:var(--uc-background-height)] sm:max-lg:min-w-[calc(3*var(--uc-card-w)+32px)] lg:grid-cols-[1fr_24px_2fr_24px_1fr] lg:[--uc-background-height:27.5rem] lg:motion-safe:transition-[grid-template-columns] lg:motion-safe:duration-500 lg:motion-safe:ease-uc lg:motion-safe:mouse-hover:has-[.uc-card--first:hover]:grid-cols-[2fr_24px_1fr_24px_1fr] lg:motion-safe:mouse-hover:has-[.uc-card--last:hover]:grid-cols-[1fr_24px_1fr_24px_2fr] lg:motion-safe:has-[.uc-card--first:focus-within]:grid-cols-[2fr_24px_1fr_24px_1fr] lg:motion-safe:has-[.uc-card--last:focus-within]:grid-cols-[1fr_24px_1fr_24px_2fr]"
+      >
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-(--uc-background-height) overflow-hidden rounded-lg sm:block"
+          aria-hidden="true"
+        >
+          <div class="absolute inset-x-[-15%] inset-y-0 flex items-stretch justify-center overflow-hidden will-change-transform lg:motion-safe:transition-transform lg:motion-safe:duration-500 lg:motion-safe:ease-uc lg:motion-safe:mouse-hover:group-has-[.uc-card--first:hover]/uc:translate-x-[calc((12.5cqw-6px)*var(--uc-dir,1))] lg:motion-safe:mouse-hover:group-has-[.uc-card--last:hover]/uc:translate-x-[calc((6px-12.5cqw)*var(--uc-dir,1))] lg:motion-safe:group-has-[.uc-card--first:focus-within]/uc:translate-x-[calc((12.5cqw-6px)*var(--uc-dir,1))] lg:motion-safe:group-has-[.uc-card--last:focus-within]/uc:translate-x-[calc((6px-12.5cqw)*var(--uc-dir,1))]">
+            <Picture
+              src={EXPERIENCE_BAND_IMAGE}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[800, 1200, 1600, 2200, 3000]}
+              sizes="(min-width: 1200px) 1933px, 260vw"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              data-exp-prewarm-img
+              data-component-name="uc-background-band"
+              pictureAttributes={{class: 'block h-full'}}
+              class="h-full w-auto max-w-none"
+            />
+          </div>
+        </div>
+
+        <!-- Card 1: Store -->
+        <div
+          data-component-name="card-uc-store"
+          data-exp-card
+          data-exp-store-card
+          class="rounded-xl overflow-hidden flex flex-col group/uc-card relative z-2 snap-start uc-card--first is-offscreen"
+          style="container-type: inline-size;"
+        >
+          <div class="z-10 relative" style="aspect-ratio: auto;">
+            <div class="relative aspect-16/10 w-full overflow-hidden rounded-lg bg-section-dark-bg sm:aspect-auto sm:h-(--uc-background-height) sm:bg-transparent sm:max-lg:shadow-[0_0_0_8px_var(--color-section-dark-bg)]">
+              <Picture
+                src={EXPERIENCE_MOBILE_BG.store}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[375, 560, 740]}
+                sizes="100vw"
+                loading="lazy"
+                decoding="async"
+                data-exp-prewarm-img="mobile"
+                data-component-name="uc-mobile-store"
+                pictureAttributes={{
+                  'aria-hidden': 'true',
+                  class:
+                    'pointer-events-none absolute inset-0 size-full sm:hidden',
+                }}
+                class="size-full object-cover"
+              />
+
+              <div class="relative size-full">
+                <div
+                  aria-hidden="true"
+                  data-component-name="uc-store-visual"
+                  class="size-full pt-[calc(50*min(var(--uc-unit),1px))] pl-[calc(50*min(var(--uc-unit),1px))]"
+                >
+                  <div class="relative size-full overflow-hidden rounded-tl-[calc(12*min(var(--uc-unit),1px))]">
+                    <Picture
+                      src={EXPERIENCE_STORE_POSTER}
+                      alt=""
+                      formats={['avif', 'webp']}
+                      widths={[380, 760, 1134]}
+                      sizes="(min-width: 1024px) 45vw, 90vw"
+                      quality={80}
+                      loading="lazy"
+                      decoding="async"
+                      data-exp-prewarm-img
+                      pictureAttributes={{class: 'block size-full'}}
+                      class="size-full object-cover object-top-left"
+                    />
+                    <video
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      disablepictureinpicture
+                      aria-hidden="true"
+                      tabindex="-1"
+                      data-exp-store-video
+                      data-sources={JSON.stringify(EXPERIENCE_STORE_VIDEO)}
+                      class="pointer-events-none absolute inset-0 size-full object-cover object-top-left opacity-0 transition-opacity duration-300 motion-reduce:hidden"
+                    ></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="z-10 pb-lg pt-md sm:pt-lg max-w-[65ch] text-pretty [transform:translateZ(0)] px-0 sm:max-w-xs">
+              <h4 class="richtext text-t7 mb-sm md:mb-xs text-pretty">
+                {copy.storeTitle}
+              </h4>
+              <p class="richtext text-body-sm text-gray-c">
+                <a
+                  data-component-name="cta-uc-store"
+                  href={getRoutePath('online', locale)}
+                >
+                  {copy.storeLinkLabel}
+                </a>
+                {copy.storeTextAfter}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <span
+          class="hidden bg-section-dark-bg sm:block sm:z-1"
+          aria-hidden="true"
+        ></span>
+
+        <!-- Card 2: Command Center -->
+        <div
+          data-component-name="card-uc-command-center"
+          data-exp-card
+          data-exp-cc-card
+          class="rounded-xl overflow-hidden flex flex-col group/uc-card relative z-2 snap-start is-offscreen"
+          style="container-type: inline-size;"
+        >
+          <div class="z-10 relative" style="aspect-ratio: auto;">
+            <div class="relative aspect-16/10 w-full overflow-hidden rounded-lg bg-section-dark-bg sm:aspect-auto sm:h-(--uc-background-height) sm:bg-transparent sm:max-lg:shadow-[0_0_0_8px_var(--color-section-dark-bg)]">
+              <Picture
+                src={EXPERIENCE_MOBILE_BG.commandCenter}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[375, 560, 740]}
+                sizes="100vw"
+                loading="lazy"
+                decoding="async"
+                data-exp-prewarm-img="mobile"
+                data-component-name="uc-mobile-command-center"
+                pictureAttributes={{
+                  'aria-hidden': 'true',
+                  class:
+                    'pointer-events-none absolute inset-0 size-full sm:hidden',
+                }}
+                class="size-full object-cover"
+              />
+
+              <div class="relative size-full">
+                <div
+                  class="pointer-events-none absolute inset-0 overflow-hidden [--uc-unit-text:max(var(--uc-unit),0.64px)] before:absolute before:top-1/2 before:left-1/2 before:content-[''] before:-translate-x-1/2 before:-translate-y-1/2 before:size-[calc(230*var(--uc-unit))] before:blur-[calc(6*var(--uc-unit))] before:rounded-full before:bg-uc-glow before:mix-blend-screen before:will-change-transform before:transition-opacity before:duration-450 before:ease-base group-[.is-offscreen]/uc-card:before:animation-pause motion-safe:before:animate-cc-glow"
+                  data-component-name="uc-command-center-visual"
+                  aria-hidden="true"
+                >
+                  <picture data-component-name="uc-command-center-bag">
+                    <img
+                      alt=""
+                      src={EXPERIENCE_BAG_LOGO.src}
+                      width={EXPERIENCE_BAG_LOGO.width}
+                      height={EXPERIENCE_BAG_LOGO.height}
+                      decoding="async"
+                      loading="lazy"
+                      data-exp-cc-bag
+                      class="absolute top-1/2 left-1/2 z-2 h-[calc(96*var(--uc-unit))] w-auto aspect-89/101 transform-[translate(-50%,-50%)] drop-shadow-[0_0_calc(26*var(--uc-unit))_rgba(74,190,100,0.55)] transition-opacity duration-350 ease-base motion-safe:animate-cc-float group-[.is-offscreen]/uc-card:animation-pause opacity-100"
+                      aria-hidden="true"
+                    />
+                  </picture>
+
+                  <div
+                    data-exp-cc-ring
+                    class="absolute inset-0 z-3 will-change-transform transform-[rotate(var(--cc-spin))] motion-safe:animate-cc-orbit [&.is-cycling]:animate-none [&.is-cycling]:motion-safe:transition-custom-[--cc-spin_700ms_var(--ease-uc)] group-[.is-offscreen]/uc-card:animation-pause is-cycling"
+                    style="--cc-spin: 0deg;"
+                  >
+                    {COMMAND_CENTER_PILLS.map((pill, pillIndex) => (
+                      <div
+                        class="absolute top-1/2 left-1/2 [--r:calc(174*var(--uc-unit))] transform-[translate(-50%,-50%)_rotate(var(--a))_translateY(calc(-1*var(--r)))]"
+                        style={`--a: ${pill.angleDeg}deg;`}
+                      >
+                        <div
+                          data-exp-cc-pill={pillIndex}
+                          class:list={[
+                            'flex min-w-[calc(96*var(--uc-unit-text))] items-center justify-center rounded-full border border-transparent text-white px-[calc(20*var(--uc-unit-text))] py-[calc(10*var(--uc-unit-text))] [background:var(--uc-glass)] origin-center rotate-[calc(-1*var(--a)-var(--cc-spin))] pointer-events-none whitespace-nowrap transition-opacity duration-350 ease-base',
+                            pillIndex !== 0 && 'opacity-18',
+                          ]}
+                        >
+                          <span class="text-[calc(14*var(--uc-unit-text))] leading-none font-[500] tracking-[calc(0.28*var(--uc-unit-text))]">
+                            {pill.label[locale]}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div class="pointer-events-none absolute inset-0 z-4">
+                    {commandCenterVideoPills.map(slot => (
+                      <div
+                        data-exp-cc-slot={slot.videoIndex}
+                        class="absolute inset-0 translate-y-3.5 opacity-0 transition-[opacity,translate] duration-450 ease-base motion-reduce:translate-y-0 motion-reduce:transition-opacity motion-reduce:duration-300"
+                      >
+                        <Picture
+                          src={slot.poster}
+                          alt=""
+                          formats={['avif', 'webp']}
+                          widths={[380, 760]}
+                          sizes="(min-width: 1024px) 45vw, 90vw"
+                          quality={80}
+                          loading="lazy"
+                          decoding="async"
+                          data-exp-prewarm-img={
+                            slot.videoIndex === 0 ? 'true' : undefined
+                          }
+                          pictureAttributes={{
+                            class:
+                              'block size-full transition-opacity duration-200',
+                          }}
+                          class="size-full object-contain"
+                        />
+                        <video
+                          muted
+                          playsinline
+                          preload="none"
+                          disablepictureinpicture
+                          aria-hidden="true"
+                          tabindex="-1"
+                          data-exp-cc-video={slot.videoIndex}
+                          data-sources={JSON.stringify(slot.sources)}
+                          class="absolute inset-0 size-full object-contain opacity-0 transition-opacity duration-200 motion-reduce:hidden"
+                        ></video>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="z-10 pb-lg pt-md sm:pt-lg max-w-[65ch] text-pretty [transform:translateZ(0)] px-0 sm:max-w-xs">
+              <h4 class="richtext text-t7 mb-sm md:mb-xs text-pretty">
+                {copy.commandTitle}
+              </h4>
+              <p class="richtext text-body-sm text-gray-c">
+                {copy.commandLinks.map((item, idx) => (
+                  <>
+                    {idx > 0 && ', '}
+                    <a
+                      data-component-name={`cta-uc-${item.key === 'orders' ? 'fulfillment' : item.key === 'pos' ? 'retail' : item.key}`}
+                      href={getRoutePath(item.key, locale)}
+                    >
+                      {item.label}
+                    </a>
+                  </>
+                ))}
+                {copy.commandTextAfter}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <span
+          class="hidden bg-section-dark-bg sm:block sm:z-1"
+          aria-hidden="true"
+        ></span>
+
+        <!-- Card 3: Multichannel Orbit -->
+        <div
+          data-component-name="card-uc-multichannel"
+          data-exp-card
+          data-exp-mc-card
+          class="rounded-xl overflow-hidden flex flex-col group/uc-card relative z-2 snap-start uc-card--last sm:[--uc-orbit-x:calc(50cqw-2*(var(--uc-card-w)+16px))] lg:motion-safe:transition-[--uc-orbit-x] lg:motion-safe:duration-500 lg:motion-safe:ease-uc lg:[--uc-orbit-x:calc(-25cqw-12px)] lg:motion-safe:mouse-hover:group-has-[.uc-card--first:hover]/uc:[--uc-orbit-x:calc(-12.5cqw-18px)] lg:motion-safe:mouse-hover:group-has-[.uc-card--last:hover]/uc:[--uc-orbit-x:calc(-12.5cqw-18px)] lg:motion-safe:group-has-[.uc-card--first:focus-within]/uc:[--uc-orbit-x:calc(-12.5cqw-18px)] lg:motion-safe:group-has-[.uc-card--last:focus-within]/uc:[--uc-orbit-x:calc(-12.5cqw-18px)] is-offscreen"
+          style="container-type: inline-size;"
+        >
+          <div class="z-10 relative" style="aspect-ratio: auto;">
+            <div class="relative aspect-16/10 w-full overflow-hidden rounded-lg bg-section-dark-bg sm:aspect-auto sm:h-(--uc-background-height) sm:bg-transparent sm:max-lg:shadow-[0_0_0_8px_var(--color-section-dark-bg)]">
+              <Picture
+                src={EXPERIENCE_MOBILE_BG.multichannel}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[375, 560, 740]}
+                sizes="100vw"
+                loading="lazy"
+                decoding="async"
+                data-exp-prewarm-img="mobile"
+                data-component-name="uc-mobile-multichannel"
+                pictureAttributes={{
+                  'aria-hidden': 'true',
+                  class:
+                    'pointer-events-none absolute inset-0 size-full sm:hidden',
+                }}
+                class="size-full object-cover"
+              />
+
+              <div class="relative size-full">
+                <div
+                  class="pointer-events-none absolute inset-0 overflow-hidden mask-(--uc-fade-mask) [-webkit-mask-image:var(--uc-fade-mask)] [--uc-tile-scale:1.18] sm:[--uc-tile-scale:1]"
+                  aria-hidden="true"
+                  data-component-name="uc-multichannel-orbit"
+                >
+                  <div class="absolute -top-full start-1/2 [--uc-arc:180deg] sm:top-1/2 sm:start-0 sm:[--uc-arc:90deg] sm:rtl:[--uc-arc:270deg] sm:translate-x-[calc(var(--uc-orbit-x)*var(--uc-dir,1))]">
+                    <div class="absolute top-0 left-0 origin-top-left will-change-transform motion-safe:animate-mc-spin group-[.is-offscreen]/uc-card:animation-pause">
+                      {ORBIT_GHOST_TILES.map(ghost => (
+                        <div
+                          class="absolute top-0 left-0 [transform:translate(-50%,-50%)_rotate(var(--a))_translateY(calc(-1*var(--r)))]"
+                          style={`--a: calc(var(--uc-arc) + ${ghost.angleDeg}deg); --r: calc(${ghost.ringScale} * var(--uc-ring));`}
+                        >
+                          <span
+                            class:list={[
+                              'block bg-cover opacity-70 origin-center transform-[rotate(calc(-1*var(--a)))] motion-safe:animate-mc-spin-rev group-[.is-offscreen]/uc-card:animation-pause',
+                              ghost.size === 'sm'
+                                ? 'size-[calc(20*var(--uc-unit)*var(--uc-tile-scale))] bg-mc-ghost-sm'
+                                : 'size-[calc(36*var(--uc-unit)*var(--uc-tile-scale))] bg-mc-ghost-lg',
+                            ]}
+                          ></span>
+                        </div>
+                      ))}
+
+                      {ORBIT_LOGO_TILES.map(tile => {
+                        const logoImg = optimizedLogos[tile.logo];
+                        return (
+                          <div
+                            class="absolute top-0 left-0 [transform:translate(-50%,-50%)_rotate(var(--a))_translateY(calc(-1*var(--r)))]"
+                            style={`--a: calc(var(--uc-arc) + ${tile.angleDeg}deg); --r: calc(${tile.ringScale} * var(--uc-ring));`}
+                          >
+                            <div
+                              class="relative grid place-items-center border border-transparent size-[calc(72*var(--uc-unit)*var(--uc-tile-scale))] rounded-[calc(8*var(--uc-unit)*var(--uc-tile-scale))] [background:var(--uc-glass)] origin-center transform-[rotate(calc(-1*var(--a)))] motion-safe:animate-mc-spin-rev group-[.is-offscreen]/uc-card:animation-pause"
+                              data-glow={tile.glowDelay ? 'true' : undefined}
+                              style={
+                                tile.glowDelay
+                                  ? `--glow-delay: ${tile.glowDelay};`
+                                  : undefined
+                              }
+                            >
+                              {tile.glowDelay && (
+                                <>
+                                  <span class="mc-glow pointer-events-none absolute overflow-hidden rounded-[inherit] opacity-0 will-change-[transform,opacity] motion-safe:before:animate-mc-glow-sweep group-[.is-offscreen]/uc-card:before:animation-pause mc-glow--trim -inset-px z-1 p-[2px] motion-safe:animate-mc-glow-fade group-[.is-offscreen]/uc-card:animation-pause"></span>
+                                  <span class="mc-glow pointer-events-none absolute overflow-hidden rounded-[inherit] opacity-0 will-change-[transform,opacity] motion-safe:before:animate-mc-glow-sweep group-[.is-offscreen]/uc-card:before:animation-pause mc-glow--bloom -inset-[3px] -z-1 p-[5px] blur-[5px] motion-safe:animate-mc-glow-fade-bloom group-[.is-offscreen]/uc-card:animation-pause"></span>
+                                </>
+                              )}
+                              {tile.shopPurple && (
+                                <div class="absolute inset-0 rounded-[calc(8*var(--uc-unit)*var(--uc-tile-scale))] mix-blend-screen bg-shop-purple"></div>
+                              )}
+                              <picture data-component-name="uc-channel-logo">
+                                <source
+                                  srcset={logoImg.avif.srcSet.attribute}
+                                  sizes="48px"
+                                  type="image/avif"
+                                />
+                                <img
+                                  alt=""
+                                  src={logoImg.webp.src}
+                                  srcset={logoImg.webp.srcSet.attribute}
+                                  sizes="48px"
+                                  width={logoImg.webp.attributes.width}
+                                  height={logoImg.webp.attributes.height}
+                                  decoding="async"
+                                  loading="lazy"
+                                  data-exp-prewarm-img
+                                  class="relative block size-[calc(48*var(--uc-unit)*var(--uc-tile-scale))] object-contain"
+                                />
+                              </picture>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="z-10 pb-lg pt-md sm:pt-lg max-w-[65ch] text-pretty [transform:translateZ(0)] px-0 sm:max-w-xs">
+              <h4 class="richtext text-t7 mb-sm md:mb-xs text-pretty">
+                {copy.channelsTitle}
+              </h4>
+              <p class="richtext text-body-sm text-gray-c">
+                {copy.channelsTextBefore}
+                <a
+                  data-component-name="cta-uc-channels"
+                  href={getRoutePath('channels', locale)}
+                >
+                  {copy.channelsLinkLabel}
+                </a>
+                {copy.channelsTextAfter}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/experience';
+</script>

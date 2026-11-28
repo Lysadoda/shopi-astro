@@ -1,0 +1,333 @@
+---
+import {Picture} from 'astro:assets';
+import {getRoutePath, type Locale} from '../../data/routes';
+import {
+  GLOW_CLASSES,
+  GROWTH_CARDS,
+  GROWTH_COPY,
+  GROWTH_COUNTRIES,
+  GROWTH_MAP_IMAGE,
+  GROWTH_PL_WINDOW_IMAGE,
+  GROWTH_VIDEO_POSTER,
+  GROWTH_VIDEO_SOURCES,
+  INITIAL_FLAG_INDEX,
+  MAP_PIN_WAVES,
+} from '../../data/home/growth';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = GROWTH_COPY[locale];
+const initialCountry = GROWTH_COUNTRIES[INITIAL_FLAG_INDEX];
+const hasVideo = locale === 'en';
+const clientCountries = GROWTH_COUNTRIES.map(c => ({
+  emoji: c.emoji,
+  buttonText: c.buttonText,
+  pillPrice: c.pillPrice[locale],
+}));
+---
+
+<section
+  class="grid gap-y-2xl grid-cols-full pb-2xl bg-section-dark-bg text-section-dark-text pt-2xl"
+  data-section-name="growth"
+  data-component-name="home-growth-section"
+  data-mode="dark"
+  data-growth-root
+  data-growth-initial-index={INITIAL_FLAG_INDEX}
+  data-growth-has-video={String(hasVideo)}
+  data-growth-countries={JSON.stringify(clientCountries)}
+>
+  <div class="container">
+    <div class="pb-xl">
+      <h3 class="richtext text-t2">{copy.heading}</h3>
+    </div>
+
+    <div
+      class="rounded-xl overflow-hidden flex flex-col justify-between border-t border-hairline-green shadow-card bg-deep-green relative p-lg md:gap-md lg:pt-md card-local-and-global h-auto sm:h-[857px] md:h-auto lg:h-[596px] xl:h-[590px]"
+      style="container-type: inline-size;"
+    >
+      {GLOW_CLASSES.map((glowCls, idx) => (
+        <div class:list={[`absolute z-0 glow-${idx}`, glowCls]}></div>
+      ))}
+
+      <div class="z-10 grow relative" style="aspect-ratio: auto;">
+        <div
+          role="img"
+          aria-label={copy.animationAriaLabel}
+          class="w-full flex flex-col gap-md items-center sm:justify-between md:flex-row xl:relative"
+        >
+          <div
+            aria-hidden="true"
+            class="w-full flex flex-col gap-md justify-around items-center sm:flex-row sm:pl-[12px] md:h-96 md:w-[50%] md:pl-0 lg:w-[55%] xl:w-1/2"
+          >
+            <div
+              id="flags-carousel"
+              data-growth-flags-viewport
+              class="flags-carousel max-w-full py-[2px] md:py-0 sm:max-w-fit sm:h-[324px] md:pr-12 md:pl-3 md:-ml-3 md:h-full overflow-hidden touch-pan-y sm:touch-pan-x select-none"
+            >
+              <div
+                data-growth-flags-track
+                class="flex w-full sm:block sm:w-auto sm:h-full will-change-transform"
+              >
+                {GROWTH_COUNTRIES.map((country, idx) => {
+                  const isActive = idx === INITIAL_FLAG_INDEX;
+                  return (
+                    <div
+                      data-growth-flag-item={idx}
+                      class="aspect-square shrink-0 w-10 sm:w-16 md:w-12 lg:w-16 m-1 sm:m-2 md:m-3 will-change-transform"
+                    >
+                      <button
+                        type="button"
+                        tabindex="-1"
+                        data-growth-flag-btn={idx}
+                        class:list={[
+                          'relative flex justify-center items-center size-full rounded-xl border-0 p-0',
+                          isActive
+                            ? 'bg-white/50'
+                            : 'bg-white/10 cursor-pointer flag-item-transition',
+                        ]}
+                      >
+                        <span class="sr-only">{country.name[locale]}</span>
+                        <Picture
+                          src={country.flag}
+                          alt={country.name[locale]}
+                          formats={['avif', 'webp']}
+                          widths={[40, 80]}
+                          sizes="(min-width: 1024px) 40px, (min-width: 768px) 32px, (min-width: 640px) 40px, 24px"
+                          loading="lazy"
+                          decoding="async"
+                          data-growth-prewarm-img
+                          pictureAttributes={{
+                            class: 'flex items-center justify-center',
+                          }}
+                          class:list={[
+                            'relative z-[1] w-6 h-[1.1rem] transition-opacity sm:w-10 sm:h-[1.8rem] md:w-8 md:h-[1.4rem] lg:w-10 lg:h-[1.8rem] transition-transform ease-in',
+                            isActive ? 'opacity-100' : 'opacity-60',
+                          ]}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div class="relative mx-auto aspect-[165/217] w-[165px] h-[217px] sm:translate-x-[-22%] sm:aspect-[213/280] sm:w-[213px] sm:h-[280px] md:translate-x-0 lg:aspect-[236/310] lg:w-[236px] lg:h-[310px]">
+              {GROWTH_CARDS.map((cardImg, idx) => {
+                const isLeft = idx === 0;
+                const isHero = idx === 1;
+                const isRight = idx === 2;
+                return (
+                  <>
+                    <div
+                      data-growth-card={idx}
+                      class:list={[
+                        'card bg-white absolute inset-0 size-full flex flex-col overflow-hidden p-2 gap-2 rounded-md sm:p-3 sm:gap-3 md:rounded-lg lg:p-4 pointer-events-none user-select-none',
+                        isLeft && 'card-left opacity-100 z-20',
+                        isHero && 'card-hero opacity-100 z-30',
+                        isRight && 'card-right opacity-100 z-10',
+                        !isLeft && !isHero && !isRight && 'opacity-0 z-0',
+                      ]}
+                    >
+                      <div class="rounded w-full grow relative overflow-hidden bg-deep-green/20">
+                        <Picture
+                          src={cardImg}
+                          alt=""
+                          formats={['avif', 'webp']}
+                          widths={[200, 400, 600]}
+                          sizes="200px"
+                          loading="lazy"
+                          decoding="async"
+                          data-growth-prewarm-img
+                          pictureAttributes={{class: 'block size-full'}}
+                          class="absolute inset-0 size-full object-cover"
+                        />
+                      </div>
+                      <div class="p-1 min-h-10 md:min-h-12 lg:min-h-14 text-body-sm flex items-center rounded bg-local-global-card-button shadow-local-global-card-button">
+                        <span
+                          class="block mx-auto text-white"
+                          data-growth-card-btn-label
+                        >
+                          {initialCountry.buttonText}
+                        </span>
+                      </div>
+                      <div class="card-overlay absolute inset-0 bg-deep-green transition-opacity"></div>
+                    </div>
+
+                    <div
+                      data-growth-pill={idx}
+                      data-local-global-card-pill="true"
+                      class:list={[
+                        'absolute bg-white rounded-full flex items-center text-black z-30 shadow-2xl p-1 pr-4 gap-1.5 top-[45%] left-[35%] sm:top-[15%] sm:left-[70%] md:left-[46%] md:top-[40%] lg:left-[80%] md:pr-6 xl:left-[calc(100%+1rem)] transition-opacity-transform',
+                        isHero
+                          ? 'translate-y-0 opacity-100 delay-500 duration-1000'
+                          : 'translate-y-10 opacity-0 duration-500',
+                      ]}
+                    >
+                      <div
+                        data-growth-pill-emoji
+                        class="aspect-square bg-shade-10 border border-shade-20 rounded-full flex items-center justify-center h-6 md:h-8 lg:h-10"
+                      >
+                        {initialCountry.emoji}
+                      </div>
+                      <span class="flex text-body-sm whitespace-nowrap">
+                        <span>{copy.orderLabel}</span>&nbsp;
+                        <span data-growth-pill-price>
+                          {initialCountry.pillPrice[locale]}
+                        </span>
+                      </span>
+                    </div>
+                  </>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            class="local-and-global-map absolute pointer-events-none user-select-none transition-transform duration-500 md:transition-none"
+          >
+            <div class="relative size-full">
+              {hasVideo &&
+                MAP_PIN_WAVES.map((wave, waveIdx) =>
+                  wave.map((pos, pinIdx) => (
+                    <div
+                      data-growth-pin-wave={waveIdx}
+                      data-growth-pin
+                      class="absolute flex gap-2 items-center z-10 will-change-opacity transition-opacity duration-300 user-select-none pointer-events-none opacity-0"
+                      style={`left: ${pos.left}; top: ${pos.top};`}
+                    >
+                      <div class="aspect-square w-6 flex justify-center items-center">
+                        <div
+                          data-growth-pin-halo
+                          class="rounded-full bg-[#30DEEE]/[.4] opacity-30 aspect-square transition-all duration-300 w-1 lg:w-1.5 xl:w-2"
+                        ></div>
+                        <div
+                          data-growth-pin-dot
+                          class="aspect-square w-1 md:w-2 shadow rounded-full bg-[#30DEEE] absolute z-10 will-change-opacity transition-opacity duration-300 opacity-0"
+                        ></div>
+                      </div>
+                      <span
+                        data-growth-pin-label
+                        class="absolute ml-8 text-xs text-white font-bold shadow will-change-[opacity,translate] transition-opacity-transform duration-1000 delay-[2s] opacity-100 translate-x-0 sr-only"
+                      >
+                        {copy.shippedLabel}
+                      </span>
+                    </div>
+                  )),
+                )}
+
+              <Picture
+                src={GROWTH_MAP_IMAGE}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[440, 868, 1300, 1736]}
+                sizes="(min-width: 1200px) 64vw, (min-width: 640px) 90vw, 146vw"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                data-growth-prewarm-img
+                pictureAttributes={{
+                  'aria-hidden': 'true',
+                  class: 'block size-full',
+                }}
+                class="size-full map-image"
+              />
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            class="local-and-global-checkout-window flex items-center justify-center sm:translate-y-12 md:translate-y-0 lg:translate-y-12 lg:mx-auto xl:w-1/2"
+          >
+            <div
+              data-growth-window
+              class="relative w-64 aspect-[624/674] flex justify-center items-center z-10 overflow-hidden lg:w-80 transition-opacity-transform duration-500 ease-in-out opacity-0 motion-safe:translate-y-10"
+            >
+              {hasVideo ? (
+                <div
+                  class="relative size-full flex"
+                  style="aspect-ratio: 208 / 225;"
+                >
+                  <Picture
+                    src={GROWTH_VIDEO_POSTER}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    widths={[256, 320, 640]}
+                    sizes="(min-width: 1200px) 320px, 256px"
+                    quality={80}
+                    loading="lazy"
+                    decoding="async"
+                    data-growth-prewarm-img
+                    pictureAttributes={{
+                      class: 'block size-full transition-opacity duration-200',
+                    }}
+                    class="size-full object-contain m-auto rounded-xl"
+                  />
+                  <video
+                    muted
+                    playsinline
+                    preload="none"
+                    disablepictureinpicture
+                    aria-hidden="true"
+                    tabindex="-1"
+                    data-growth-video
+                    data-sources={JSON.stringify(GROWTH_VIDEO_SOURCES)}
+                    class="pointer-events-none absolute inset-0 size-full object-contain m-auto rounded-xl opacity-0 transition-opacity duration-300 motion-reduce:hidden"
+                  ></video>
+                </div>
+              ) : (
+                <Picture
+                  src={GROWTH_PL_WINDOW_IMAGE}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[256, 320, 640]}
+                  sizes="(min-width: 1200px) 320px, 256px"
+                  quality={80}
+                  loading="lazy"
+                  decoding="async"
+                  data-growth-prewarm-img
+                  pictureAttributes={{class: 'block size-full'}}
+                  class="size-full object-contain"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="z-10 sm:pt-lg max-w-[65ch] text-pretty [transform:translateZ(0)] p-0 pt-lg md:pt-0">
+          <h4 class="richtext text-t7 mb-sm md:mb-xs text-pretty">
+            {copy.subHeading}
+          </h4>
+          <p class="richtext text-body-base text-gray-a">
+            {copy.bodyBeforeMarkets}
+            <a
+              data-component-name="cta-markets"
+              href={getRoutePath('international', locale)}
+            >
+              {copy.marketsLabel}
+            </a>
+            {copy.bodyBetween}
+            {copy.shippingLabel && (
+              <a
+                data-component-name="cta-shipping"
+                href={getRoutePath('shipping', locale)}
+              >
+                {copy.shippingLabel}
+              </a>
+            )}
+            {copy.bodyAfter}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/growth';
+</script>
