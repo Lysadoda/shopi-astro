@@ -1,0 +1,327 @@
+---
+import {Picture} from 'astro:assets';
+import {getRoutePath, type Locale} from '../../data/routes';
+import {
+  EXTRAS_CARD_IMAGES,
+  EXTRAS_CONNECTOR_SVGS,
+  EXTRAS_COPY,
+} from '../../data/home/extras';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = EXTRAS_COPY[locale];
+const ucpHref = getRoutePath('ucp', locale);
+const leftCardAsset = EXTRAS_CARD_IMAGES.left[locale];
+const middleCardAsset = EXTRAS_CARD_IMAGES.middle;
+const rightCardAsset = EXTRAS_CARD_IMAGES.right;
+---
+
+<section
+  class="grid gap-y-2xl grid-cols-full pb-4xl text-section-dark-text pt-0 bg-deep-navy"
+  data-section-name="extras"
+  data-component-name="home-extras-section"
+  data-mode="dark"
+  data-extras-root
+>
+  <div class="container" data-extras-observe>
+    <div class="pb-xl max-w-[85ch] text-balance">
+      <h3 class="richtext text-t2">{copy.heading}</h3>
+      <p class="richtext text-body-lg text-gray-d mt-md">
+        {copy.beforeUcp}
+        <a data-component-name="cta-ucp" href={ucpHref}>
+          {copy.ucpLabel}
+        </a>
+        {copy.betweenLinks}
+        <a
+          data-component-name="cta-shopify-dev"
+          href="https://shopify.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.devDocsLabel}
+        </a>
+        {copy.afterLinks}
+      </p>
+    </div>
+
+    <div
+      role="group"
+      aria-label={copy.stageAriaLabel}
+      dir="ltr"
+      class="flex justify-start overflow-hidden rounded-2xl shadow-dev-image-container bg-[#010624] relative pt-7 pb-2 sm:pt-11 md:pt-12 lg:pt-20 lg:pb-6 xl:pb-8"
+    >
+      <a
+        href="https://hydrogen.shopify.dev"
+        data-component-name="cta-hydrogen"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="grid place-items-center aspect-square rounded-full transition-[transform,box-shadow] duration-200 origin-center cursor-pointer group/hydrogen absolute left-0 z-[1] bg-[linear-gradient(180deg,#30deee_0%,#30c0ee_100%)] shadow-[0_16px_24px_0_#070d17] hover:scale-110 hover:shadow-[0_0_24px_0_#30deee] w-[55px] top-[4%] translate-x-[141%] sm:w-[53px] sm:top-[8%] sm:translate-x-[510px] md:w-[63px] md:top-[5%] md:translate-x-[650px] lg:w-[73px] lg:top-[19%] lg:translate-x-[877px] xl:top-[16%] xl:translate-x-[980px]"
+        style="container: icon / inline-size;"
+      >
+        <span class="sr-only">{copy.hydrogenSrLabel}</span>
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="36"
+          height="38"
+          viewBox="0 0 36 38"
+          fill="none"
+          class="size-full max-w-[47cqw] max-h-[47cqw] transform-fill-box"
+        >
+          <path
+            class="bottom-h transition-opacity-transform duration-300 group-hover/hydrogen:translate-y-[-10%] group-hover/hydrogen:opacity-40 transform-fill-box"
+            d="M18.2234 37.4073L0.869995 28.1878L6.80497 25.0596L13.4869 28.6079L19.0936 25.6522L12.4116 22.104L18.3466 18.9683L35.7 28.1878L29.765 31.316L23.4524 27.9628L17.8376 30.9259L24.1584 34.2792L18.2234 37.4073Z"
+            fill="black"
+          ></path>
+          <path
+            class="top-h transition-opacity-transform duration-300 group-hover/hydrogen:translate-y-[10%] transform-fill-box"
+            d="M18.2234 19.0668L0.869995 9.84723L6.80497 6.71903L13.4869 10.2673L19.0936 7.31167L12.4116 3.76338L18.3466 0.627686L35.7 9.84723L29.765 12.9754L23.4524 9.62218L17.8376 12.5853L24.1584 15.9386L18.2234 19.0668Z"
+            fill="black"
+          ></path>
+        </svg>
+      </a>
+
+      <div class="inline-block relative translate-x-[32%] sm:translate-x-[144px] md:translate-x-[214px] lg:translate-x-[300px] xl:translate-x-[400px]">
+        <div
+          aria-hidden="true"
+          class="absolute w-[412px] aspect-[412/163] rounded-[100%] opacity-80 top-0 left-full bg-[radial-gradient(rgba(18,96,255,0.35),transparent_50%,transparent)] translate-x-[-60%] translate-y-[-40%] scale-[3] pointer-events-none"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute -translate-y-1/2 w-[412px] aspect-[412/163] rounded-[100%] opacity-80 bg-[radial-gradient(rgba(18,96,255,0.35),transparent_50%,transparent)] top-[40%] right-full rotate-45 translate-x-1/2 origin-[60%_28%] scale-x-[2.5] scale-y-[5]"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute -translate-y-1/2 w-[412px] aspect-[412/163] rounded-[100%] opacity-80 bg-[radial-gradient(rgba(18,96,255,0.35),transparent_50%,transparent)] top-full right-[-40%] origin-[50%_0%] scale-[1.5]"
+        ></div>
+
+        <img
+          src={EXTRAS_CONNECTOR_SVGS.topLeft.src}
+          width={312}
+          height={128}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute object-contain w-[312px] h-[128px] -translate-x-full -translate-y-1/2 top-0"
+        />
+        <img
+          src={EXTRAS_CONNECTOR_SVGS.topRight.src}
+          width={288}
+          height={172}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute object-contain w-[288px] h-[172px] -translate-y-1/2 left-full top-0"
+        />
+        <img
+          src={EXTRAS_CONNECTOR_SVGS.topMiddle.src}
+          width={580}
+          height={76}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute object-contain w-[580px] h-[76px] -translate-x-1/2 -translate-y-full left-1/2 top-0"
+        />
+        <img
+          src={EXTRAS_CONNECTOR_SVGS.bottomRight.src}
+          width={657}
+          height={109}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute object-contain z-20 w-[657px] h-[109px] translate-x-1/2 translate-y-1/3 bottom-0 right-0"
+        />
+
+        <!-- Middle Card -->
+        <div class="text-center">
+          <a
+            dir="auto"
+            class="hidden lg:inline-flex w-[max-content] px-4 py-3 items-center gap-3 mb-4 bg-white/20 rounded shadow-dev-label-container hover:bg-[#4A659A]"
+            data-component-name="cta-custom-storefronts"
+            href="https://shopify.dev/docs/storefronts"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="block size-2 rounded-full border-2"></span>
+            <span class="text-body-sm">{copy.middleCardLabel}</span>
+          </a>
+          <div
+            aria-hidden="true"
+            class="dev-middle-card dev-card-inner w-full h-auto relative text-white bg-white/10 p-[10px] md:p-[13px] border border-[rgba(255,255,255,0.1)] rounded-t-[20px] max-w-[356px] sm:max-w-[445px] md:max-w-[480px] lg:max-w-[630px]"
+          >
+            <div class="bg-[#060607] rounded-t-[9px] md:rounded-t-xl pb-10 overflow-hidden">
+              <div class="aspect-[600/389]">
+                <Picture
+                  src={middleCardAsset.src}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[...middleCardAsset.widths]}
+                  sizes="(min-width: 1200px) 800px, 600px"
+                  quality={80}
+                  loading="lazy"
+                  decoding="async"
+                  data-extras-prewarm-img
+                  pictureAttributes={{class: 'block w-full'}}
+                  class="w-full h-auto select-none pointer-events-none"
+                />
+              </div>
+            </div>
+            <span
+              data-extras-glow
+              class="border-glow absolute -inset-px rounded-t-[20px] border border-transparent pointer-events-none"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Left Card -->
+        <div class="absolute w-full h-auto right-[calc(100%-106px)] top-[13%] max-w-[212px] md:right-[calc(100%-14px)] md:max-w-[216px] lg:max-w-[275px]">
+          <a
+            dir="auto"
+            class="hidden lg:inline-flex w-[max-content] px-4 py-3 items-center gap-3 mb-4 bg-white/20 rounded shadow-dev-label-container hover:bg-[#4A659A]"
+            data-component-name="cta-extend-checkout"
+            href="https://shopify.dev/docs/agents"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="block size-2 rounded-full border-2"></span>
+            <span class="text-body-sm">{copy.leftCardLabel}</span>
+          </a>
+          <div
+            aria-hidden="true"
+            class="dev-left-card dev-card-inner dev-card-inner--left w-full h-auto absolute text-white bg-[rgba(255,255,255,0.1)] p-[10px] md:p-[13px] border border-[rgba(255,255,255,0.1)] rounded-tl-[20px]"
+          >
+            <div class="bg-[#060607] rounded-tl-[9px] md:rounded-tl-xl pb-10 overflow-hidden">
+              <Picture
+                src={leftCardAsset.src}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[...leftCardAsset.widths]}
+                sizes="(min-width: 1200px) 400px, 200px"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                data-extras-prewarm-img
+                pictureAttributes={{class: 'block w-full'}}
+                class="w-full h-auto select-none pointer-events-none"
+              />
+            </div>
+            <span
+              data-extras-glow
+              class="border-glow absolute -inset-px rounded-tl-[20px] border border-transparent pointer-events-none"
+            ></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card + Fork Button -->
+      <div class="absolute w-full text-right left-[50%] top-[45%] max-w-[283px] sm:left-auto sm:right-2 sm:top-[40%] sm:max-w-[354px] md:right-3 md:top-[35%] lg:right-9 lg:top-[40%] lg:max-w-[486px] xl:right-32">
+        <a
+          dir="auto"
+          class="hidden lg:inline-flex w-[max-content] px-4 py-3 items-center gap-3 mb-4 bg-white/20 rounded shadow-dev-label-container hover:bg-[#4A659A]"
+          data-component-name="cta-build-apps"
+          href="https://shopify.dev/docs/apps/build"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <span class="block size-2 rounded-full border-2"></span>
+          <span class="text-body-sm">{copy.rightCardLabel}</span>
+        </a>
+
+        <a
+          href="https://shopify.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="grid place-items-center aspect-square rounded-full transition-[transform,box-shadow] duration-200 origin-center fork absolute -translate-x-1/2 z-20 bg-[linear-gradient(180deg,#6b26ff_0%,#5126ff_100%)] shadow-[0_16px_24px_rgba(7,_13,_23,_0.1)] hover:scale-110 hover:shadow-[0_0_24px_#6b26ff] w-[46px] top-[-15%] translate-x-[33vw] sm:w-[50px] sm:top-[36%] sm:translate-x-[310px] md:w-16 md:top-[36%] md:translate-x-[300px] lg:w-[71px] lg:top-[51%] lg:translate-x-[445px] xl:top-[51%] xl:translate-x-[460px]"
+          data-component-name="fork-button"
+          style="container: icon / inline-size;"
+        >
+          <span class="sr-only">{copy.forkSrLabel}</span>
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 27 27"
+            fill="none"
+            class="size-full max-w-[47cqw] max-h-[47cqw] transform-fill-box"
+          >
+            <path
+              d="M6.67993 23.41V10.45"
+              stroke="black"
+              class="line-up transform-fill-box"
+              stroke-width="2.16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+            <path
+              d="M6.67992 10.45C4.89052 10.45 3.43992 8.99937 3.43992 7.20997C3.43992 5.42057 4.89052 3.96997 6.67992 3.96997C8.46932 3.96997 9.91992 5.42057 9.91992 7.20997C9.91992 8.99937 8.46932 10.45 6.67992 10.45Z"
+              stroke="black"
+              stroke-width="2.16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="circle transform-fill-box"
+            ></path>
+            <path
+              d="M14.2389 7.20996H17.4789C18.0518 7.20996 18.6012 7.43753 19.0062 7.84261C19.4113 8.24769 19.6389 8.79709 19.6389 9.36996V12.61"
+              stroke="black"
+              stroke-width="2.16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="curvy transform-fill-box"
+            ></path>
+            <g class="plus-wrap origin-center transform-fill-box">
+              <path
+                d="M19.64 16.9299V23.4099"
+                stroke="black"
+                stroke-width="2.16"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="plus-y transform-fill-box"
+              ></path>
+              <path
+                d="M16.4 20.1699H22.88"
+                stroke="black"
+                stroke-width="2.16"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="plus-x transform-fill-box"
+              ></path>
+            </g>
+          </svg>
+        </a>
+
+        <div
+          aria-hidden="true"
+          class="bg-devCard rounded-t-[20px] overflow-hidden"
+        >
+          <div class="relative dev-right-card dev-card-inner dev-card-inner--right w-full h-auto text-white bg-[rgba(255,255,255,0.1)] p-[10px] md:p-[13px] border border-[rgba(255,255,255,0.1)]">
+            <div class="bg-[#060607] rounded-t-[9px] md:rounded-t-xl pb-10 overflow-hidden">
+              <Picture
+                src={rightCardAsset.src}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[...rightCardAsset.widths]}
+                sizes="(min-width: 1200px) 600px, 400px"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                data-extras-prewarm-img
+                pictureAttributes={{class: 'block w-full'}}
+                class="w-full h-auto select-none pointer-events-none"
+              />
+            </div>
+            <span
+              data-extras-glow
+              class="border-glow absolute -inset-px rounded-t-[20px] border border-transparent pointer-events-none"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/extras';
+</script>
