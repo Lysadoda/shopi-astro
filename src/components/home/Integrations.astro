@@ -1,0 +1,127 @@
+---
+import {getImage} from 'astro:assets';
+import type {Locale} from '../../data/routes';
+import {
+  INTEGRATIONS_COPY,
+  INTEGRATIONS_SPRITE,
+  INTEGRATIONS_STRIP_COUNT,
+} from '../../data/home/integrations';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = INTEGRATIONS_COPY[locale];
+
+const targetWidths = [800, 1200, 1600, 1856, 2400, 3200, 3712].filter(
+  w => w <= INTEGRATIONS_SPRITE.width,
+);
+const widths = targetWidths.length ? targetWidths : [INTEGRATIONS_SPRITE.width];
+const sizes =
+  '(min-width: 1600px) 1856px, (min-width: 1200px) 1600px, (min-width: 900px) 1200px, 800px';
+
+const [spriteAvif, spriteWebp] = await Promise.all([
+  getImage({src: INTEGRATIONS_SPRITE, format: 'avif', widths, quality: 80}),
+  getImage({src: INTEGRATIONS_SPRITE, format: 'webp', widths, quality: 80}),
+]);
+
+const strips = Array.from({length: INTEGRATIONS_STRIP_COUNT});
+---
+
+<div class="bg-coal-black isolate">
+  <section
+    class="grid gap-y-2xl grid-cols-full text-section-dark-text pt-0 bg-deep-navy pb-3xl overflow-hidden"
+    data-section-name="integrations"
+    data-component-name="home-integrations-section"
+    data-mode="dark"
+    data-int-root
+  >
+    <div class="overflow-container relative w-screen overflow-clip">
+      <div class="container relative z-10">
+        <div
+          data-int-heading
+          class="apps-heading-group max-w-[33rem] pb-0 mt-2xl transition-opacity duration-1000 md:absolute md:max-w-[38rem] md:motion-safe:opacity-0"
+        >
+          <h3 class="richtext text-t2 mb-md text-pretty">{copy.heading}</h3>
+          <p class="richtext text-body-lg text-gray-d">
+            {copy.beforeLink}
+            <a
+              data-component-name="cta-app-store"
+              href={copy.linkHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.linkLabel}
+            </a>
+            {copy.afterLink}
+          </p>
+        </div>
+      </div>
+
+      <div
+        role="img"
+        aria-label={copy.marqueeAriaLabel}
+        data-int-stage
+        class="relative group mt-xl w-screen mb-px md:mt-2xl"
+      >
+        <div
+          aria-hidden="true"
+          class="app-grid flex max-w-full overflow-hidden select-none group"
+        >
+          <div class="absolute h-[220px] sm:h-[220px] md:h-[247px] lg:h-[264px] xl:h-[234px] md:bg-[linear-gradient(145deg,#000a1e_47%,rgba(0,10,30,0.9)_67%,rgba(0,10,30,0)_90%)] lg:bg-[linear-gradient(145deg,#000a1e_50%,rgba(0,10,30,0.9)_70%,rgba(0,10,30,0)_93%)] min-w-full z-[1] xl:bg-app-gradient-wide hidden md:block rtl:-scale-x-100"></div>
+
+          <div
+            aria-hidden="true"
+            dir="ltr"
+            data-int-marquee
+            class="flex overflow-hidden motion-safe:opacity-0 ml-[-6px] transition-opacity duration-1000 ease-out"
+            style="width: calc(100% + 6px);"
+          >
+            {strips.map(() => (
+              <div
+                aria-hidden="true"
+                data-int-strip
+                class="motion-safe:animate-scroll-x bg-repeat transform-gpu flex shrink-0 items-start h-[240px] md:h-[360px] lg:h-[480px] xl:h-[557px] w-[800px] md:w-[1200px] lg:w-[1600px] xl:w-[1856px] mr-2 md:mr-4 group-hover:[animation-play-state:paused]"
+              >
+                <picture data-component-name="image">
+                  <source
+                    srcset={spriteAvif.srcSet.attribute}
+                    sizes={sizes}
+                    type="image/avif"
+                  />
+                  <img
+                    alt=""
+                    src={spriteWebp.src}
+                    srcset={spriteWebp.srcSet.attribute}
+                    sizes={sizes}
+                    width={1856}
+                    height={530}
+                    loading="lazy"
+                    decoding="async"
+                    data-int-prewarm-img
+                    class="pointer-events-none"
+                  />
+                </picture>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          data-int-spotlight
+          class="absolute inset-0 pointer-events-none mix-blend-darken transition-opacity duration-1000 opacity-0 group-hover:opacity-60"
+          style="background: radial-gradient(circle at 0px 0px, white, #000a1e 30%);"
+        ></div>
+      </div>
+
+      <div class="pointer-events-none absolute w-full top-0 h-1/4 bg-gradient-to-b from-deep-navy to-transparent"></div>
+      <div class="pointer-events-none absolute w-full bottom-0 h-1/4 bg-gradient-to-t from-deep-navy to-transparent"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../../scripts/integrations';
+</script>
