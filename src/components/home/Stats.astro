@@ -1,0 +1,170 @@
+---
+import {Picture} from 'astro:assets';
+import {getRoutePath, type Locale} from '../../data/routes';
+import {STATS_COPY, STATS_IMAGES, STATS_METRICS} from '../../data/home/stats';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = STATS_COPY[locale];
+const checkoutHref = getRoutePath('checkout', locale);
+const shopPayHref = getRoutePath('shop-pay', locale);
+const checkoutUiImg = STATS_IMAGES.checkoutUI[locale];
+const isEn = locale === 'en';
+---
+
+<div class="bg-deep-navy">
+  <section
+    class="grid gap-y-2xl grid-cols-full text-section-dark-text overflow-x-clip bg-deep-pine pt-2xl pb-0 sm:pt-3xl sm:pb-3xl xl:pb-4xl with-blurred-ellipse before:left-[-12.5%] before:rotate-[-20deg] before:top-[25%] rounded-t-4xl md:rounded-t-5xl"
+    data-section-name="stats"
+    data-component-name="home-stats-section"
+    data-mode="dark"
+    data-stats-root
+  >
+    <div class="container pb-0 sm:pb-2xl">
+      <div class="pb-0">
+        <h2 class="richtext text-t1 sm:mx-auto sm:text-center md:w-3/4 lg:w-2/3 xl:w-1/2 text-pretty pb-[3px]">
+          {copy.bannerHeading}
+        </h2>
+      </div>
+    </div>
+    <div class="container grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-x-gutter gap-y-xl items-center z-20">
+      <div class="col-span-4 xs:col-span-4 md:col-span-6 col-start-1 flex flex-col gap-y-xl sm:col-span-4 sm:mb-0 mb-0">
+        <div class="pb-0">
+          <h3 class="richtext text-t3">{copy.sectionHeading}</h3>
+        </div>
+
+        <ul class="flex mt-4 space-x-4 md:mt-8 md:space-x-6">
+          {STATS_METRICS.map((metric, idx) => (
+            <li class="border-t-[.5px] border-[#11352D] flex flex-col grow justify-between pt-2 w-1/2">
+              <div class="[&_picture]:self-start flex font-mono items-center space-x-3 text-avocado uppercase">
+                <picture data-component-name="image">
+                  <img
+                    alt=""
+                    src={metric.icon.src}
+                    width={metric.icon.width}
+                    height={metric.icon.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <p class="richtext text-xs">{metric.heading[locale]}</p>
+              </div>
+              <div
+                dir="ltr"
+                class="flex items-start mt-2 md:mt-4 whitespace-nowrap rtl:justify-end"
+              >
+                <p
+                  class="richtext text-dsp lg:leading-[0.96] lg:tracking-normal"
+                  dir="auto"
+                >
+                  {metric.value[locale]}
+                </p>
+                <p
+                  class:list={[
+                    'richtext text-t1 lg:leading-none lg:tracking-normal',
+                    idx === 0 ? 'leading-[1.3]' : 'leading-6 md:leading-10',
+                  ]}
+                >
+                  {metric.unit}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="pb-0">
+          <p class="richtext text-body-base border-l-2 border-avocado pl-[1em] relative text-gray-b text-pretty xl:max-w-[85%]">
+            <a data-component-name="cta-checkout" href={checkoutHref}>
+              {copy.checkoutLabel}
+            </a>
+            {copy.betweenLinks}
+            <a data-component-name="cta-shop-pay" href={shopPayHref}>
+              {copy.shopPayLabel}
+            </a>
+            {copy.afterLinks}
+          </p>
+        </div>
+
+        <div class="text-gray-b text-body-sm text-[0.8125rem]">
+          {copy.disclaimer}
+        </div>
+      </div>
+
+      <div class="col-span-4 xs:col-span-4 md:col-span-5 xs:col-start-1 md:col-start-8 flex flex-col gap-y-xl sm:col-span-3 sm:col-start-6">
+        <div
+          role="img"
+          aria-label={copy.stageAriaLabel}
+          data-stats-stage
+          class="relative px-10 py-18 lg:px-5 sm:py-0 overflow-hidden sm:overflow-visible sm:mt-12"
+        >
+          <div
+            aria-hidden="true"
+            class:list={[
+              'absolute left-1/2 top-1/2 sm:top-[45%] -translate-x-1/2 -translate-y-1/2 w-full lg:w-[140%] z-0',
+              isEn && 'sm:max-md:w-[115%]',
+            ]}
+          >
+            <div
+              data-stats-layer
+              class="duration-1000 motion-safe:opacity-0 motion-safe:transition-all motion-safe:translate-y-4"
+            >
+              <Picture
+                src={STATS_IMAGES.background}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[200, 400, 600, 800, 1000, 1200, 1394]}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                data-stats-prewarm-img
+              />
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            data-stats-layer
+            class="relative rounded-lg overflow-hidden z-10 max-w-[83%] mx-auto sm:max-w-none delay-[330ms] duration-1000 motion-safe:opacity-0 motion-safe:transition-all motion-safe:translate-y-4"
+          >
+            <Picture
+              src={checkoutUiImg}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 1920]}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              quality={85}
+              loading="lazy"
+              decoding="async"
+              data-stats-prewarm-img
+            />
+          </div>
+
+          <div
+            aria-hidden="true"
+            data-stats-layer
+            class="absolute bg-[#5a31f4] bottom-[20%] px-3 py-2 right-7 rounded shadow-md z-20 w-[80px] sm:-right-3 md:w-[100px] lg:px-4 lg:py-3 lg:right-0 lg:w-[130px] delay-[660ms] duration-1000 motion-safe:opacity-0 motion-safe:transition-all motion-safe:translate-y-4"
+          >
+            <picture data-component-name="image">
+              <img
+                alt="Shop Pay"
+                src={STATS_IMAGES.shopPayLogo.src}
+                width={STATS_IMAGES.shopPayLogo.width}
+                height={STATS_IMAGES.shopPayLogo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../../scripts/stats';
+</script>
