@@ -1,0 +1,251 @@
+---
+import {getImage, Picture} from 'astro:assets';
+import type {Locale} from '../../data/routes';
+import {
+  EXTRA_FEATURES_ASSETS,
+  EXTRA_FEATURES_COPY,
+  GLOBE_FACTOIDS,
+} from '../../data/home/extra-features';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = EXTRA_FEATURES_COPY[locale];
+const mobileFactoids = GLOBE_FACTOIDS.filter(f =>
+  Boolean(f.mobilePositionClass),
+);
+
+const optimizedMobileAfter = await getImage({
+  src: EXTRA_FEATURES_ASSETS.bgAfterMobilePng,
+  format: 'webp',
+  widths: [764],
+  quality: 80,
+});
+
+const sectionBgVars = [
+  `--ef-bg-before: url('${EXTRA_FEATURES_ASSETS.bgBeforeSvg.src}')`,
+  `--ef-bg-after-mobile: url('${optimizedMobileAfter.src}')`,
+  `--ef-bg-after-desktop: url('${EXTRA_FEATURES_ASSETS.bgAfterDesktopSvg.src}')`,
+].join('; ');
+---
+
+<section
+  class="ef-section grid gap-y-2xl grid-cols-full pb-0 text-section-dark-text relative z-10 overflow-x-clip bg-deep-pine pt-[90px] sm:pt-0 before:pointer-events-none after:pointer-events-none before:absolute before:z-0 before:h-auto before:bg-contain before:bg-no-repeat before:aspect-[2074/1333] before:top-[12%] before:left-[-70%] before:w-[280%] sm:before:top-[-4%] sm:before:left-[-15%] sm:before:w-[130%] after:absolute after:left-0 after:top-[40%] after:z-0 after:h-auto after:w-full after:bg-contain after:aspect-[764/655] sm:after:left-1/2 sm:after:top-0 sm:after:h-full sm:after:aspect-[1440/819] sm:after:translate-x-[-48%] xl:after:h-[907px] xl:after:w-[1804px] xl:after:translate-x-[-46%]"
+  style={sectionBgVars}
+  data-section-name="extra-features"
+  data-component-name="home-rocksteady-section"
+  data-mode="dark"
+  data-ef-root
+>
+  <div class="container grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-x-gutter relative gap-y-0 grid-rows-[auto_104vw] sm:gap-y-lg sm:grid-rows-none">
+    <div class="col-span-4 xs:col-span-4 md:col-span-6 col-start-1 flex flex-col gap-y-xl relative order-[1] z-10 mt-[-10px] sm:order-[0] sm:col-span-4 sm:mt-0 sm:h-[54vw] xl:h-[907px]">
+      <!-- Mobile (< 768px): Static optimized <Picture> + 3 staggered cycling factoids -->
+      <div
+        role="group"
+        aria-label={copy.globeAriaLabel}
+        class="relative w-full h-[104vw] sm:h-full md:hidden"
+        data-ef-mobile-stage
+      >
+        <div class="absolute h-full w-[153vw] left-[-39vw] top-[-10vw] sm:w-full sm:left-[12vw] sm:top-0 pointer-events-none">
+          <Picture
+            src={EXTRA_FEATURES_ASSETS.globeStaticPng}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[360, 540, 760, 1080]}
+            sizes="(min-width: 640px) 100vw, 153vw"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            data-ef-prewarm-img="mobile"
+            pictureAttributes={{
+              'aria-hidden': 'true',
+              class: 'block size-full',
+            }}
+            class="size-full object-contain"
+          />
+        </div>
+
+        <div
+          class="pointer-events-none absolute inset-0 z-20"
+          aria-hidden="true"
+        >
+          {mobileFactoids.map((factoid, idx) => (
+            <div
+              data-ef-mobile-factoid={idx}
+              class:list={[
+                'absolute max-w-[230px] transition-all duration-500 ease-out opacity-0 translate-y-6',
+                factoid.mobilePositionClass,
+              ]}
+            >
+              <div class="relative grid grid-cols-[20px_1fr] gap-[13px] px-3 py-3 rounded-[8px] border border-[#11352D] bg-[rgba(16,16,16,0.78)] shadow-lg">
+                <img
+                  src={factoid.icon.src}
+                  width={factoid.icon.width}
+                  height={factoid.icon.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="select-none"
+                />
+                <div class="min-w-0">
+                  <h4 class="uppercase font-mono text-xs text-white leading-[1.5em] tracking-[0.02em]">
+                    {factoid.heading[locale]}
+                  </h4>
+                  <p class="uppercase font-mono text-xs text-avocado leading-[1.5em] tracking-[0.02em]">
+                    {factoid.subhead[locale]}
+                  </p>
+                </div>
+                <span class="[mask:linear-gradient(transparent,transparent)_padding-box_intersect,linear-gradient(white,white)_border-box_intersect] absolute -inset-px rounded-[8px] border border-transparent pointer-events-none before:content-[''] before:absolute before:inline-block before:-inset-px before:bg-[linear-gradient(90deg,#11352d_0%,#36f4a4_50%,#11352d_100%)]"></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Desktop (>= 768px): Interactive Three.js Globe + 5 Orbital Factoids -->
+      <div
+        role="group"
+        aria-label={copy.globeAriaLabel}
+        id="globe-container"
+        data-ef-desktop-stage
+        class="hidden md:block absolute md:left-[-44.5vw] md:w-[135vw] md:h-[95vw] md:top-[-16.5vw] lg:h-[94vw] lg:w-[94vw] lg:top-[-16.5vw] lg:left-[-22vw] xl:h-[1368px] xl:w-[1368px] xl:top-[-220px] xl:left-[-336px]"
+      >
+        <div
+          data-ef-desktop-fallback
+          class="hidden absolute inset-0 pointer-events-none z-0 flex items-center justify-center"
+          aria-hidden="true"
+        >
+          <Picture
+            src={EXTRA_FEATURES_ASSETS.globeStaticPng}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[600, 960, 1368]}
+            sizes="(min-width: 1600px) 1368px, 62vw"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            pictureAttributes={{class: 'block size-full'}}
+            class="size-full object-contain"
+          />
+        </div>
+
+        <div
+          data-component-name="hp-globe-interactive"
+          data-ef-globe-canvas
+          class="[&>canvas]:[mask-image:linear-gradient(171deg,white_47%,transparent_64%),radial-gradient(white_50%,transparent_70%)] [&>canvas]:[mask-composite:intersect] [&>canvas]:[mask-type:alpha] relative size-full overflow-hidden transition-opacity duration-500 z-0 pointer-events-auto touch-none opacity-0"
+        ></div>
+
+        <template data-ef-factoid-templates>
+          {GLOBE_FACTOIDS.map(factoid => (
+            <div
+              data-ef-factoid-id={factoid.id}
+              class="factoid opacity-0 animate-[factoid-fade-in_0.5s_0.5s_ease-in-out_forwards] !pointer-events-none"
+              draggable="false"
+            >
+              <div class="polar-animation">
+                <div
+                  data-ef-factoid-trigger={factoid.id}
+                  class:list={[
+                    'group [transform:scaleX(var(--tw-scale-x))_scaleY(var(--tw-scale-y))] [--tw-scale-x:0.6] [--tw-scale-y:0.6] lg:[--tw-scale-x:1.0] lg:[--tw-scale-y:1.0]',
+                    factoid.wide ? 'max-w-[380px]' : 'max-w-[260px]',
+                  ]}
+                >
+                  {factoid.id === '2-million-merchants' && (
+                    <div
+                      data-ef-bubbles-layer
+                      data-ef-bubble-src={factoid.icon.src}
+                      class="duration-300 opacity-0 transition-opacity w-0 pointer-events-none"
+                    ></div>
+                  )}
+                  <div class="relative grid grid-cols-[20px_1fr] gap-[13px] px-3 py-4 rounded-[8px] border border-[#11352D] bg-[rgba(16,16,16,0.70)] transition-shadow pointer-events-none group-hover:shadow-globe-factoid group">
+                    <picture data-component-name="image">
+                      <img
+                        alt=""
+                        src={factoid.icon.src}
+                        width={factoid.icon.width}
+                        height={factoid.icon.height}
+                        class="select-none"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div
+                      class="min-w-[180px]"
+                      style="transform: translateZ(0px);"
+                    >
+                      <h4 class="uppercase font-mono text-xs text-white leading-[1.5em] tracking-[0.02em] select-none">
+                        {factoid.heading[locale]}
+                      </h4>
+                      <p class="uppercase font-mono text-xs text-avocado leading-[1.5em] tracking-[0.02em] select-none">
+                        {factoid.subhead[locale]}
+                      </p>
+                    </div>
+                    <span class="[mask:linear-gradient(transparent,transparent)_padding-box_intersect,linear-gradient(white,white)_border-box_intersect] absolute -inset-px rounded-[8px] border border-transparent pointer-events-none [container:card/inline-size] before:content-[''] before:absolute before:inline-block before:-inset-px before:bg-[linear-gradient(90deg,#11352d_0%,#36f4a4_50%,#11352d_100%)]"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </template>
+      </div>
+    </div>
+
+    <div
+      data-ef-copy-col
+      class="col-span-4 xs:col-span-4 md:col-span-5 xs:col-start-1 md:col-start-8 flex flex-col gap-y-xl order-[0] relative z-20 sm:order-[1] sm:col-span-3 sm:col-start-6 sm:justify-center lg:col-start-9"
+    >
+      <div class="pb-0 text-pretty mb-5 sm:mb-2xl">
+        <h3 class="richtext text-t3 mb-md md:w-2/3">{copy.heading}</h3>
+        <p class="richtext text-body-base text-gray-b text-balance">
+          {copy.body}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .ef-section[data-ef-bg-ready='true']::before {
+    background-image: var(--ef-bg-before);
+  }
+  .ef-section[data-ef-bg-ready='true']::after {
+    background-image: var(--ef-bg-after-mobile);
+  }
+  @media (min-width: 40rem) {
+    .ef-section[data-ef-bg-ready='true']::after {
+      background-image: var(--ef-bg-after-desktop);
+    }
+  }
+  @keyframes ef-bubble-right {
+    0% {
+      opacity: 0;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(100%) translateY(-500%) rotate(67.5deg) scale(0.5);
+    }
+  }
+  @keyframes ef-bubble-left {
+    0% {
+      opacity: 0;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(-100%) translateY(-500%) rotate(-67.5deg) scale(0.5);
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/extra-features';
+</script>
