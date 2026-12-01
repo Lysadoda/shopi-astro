@@ -1,0 +1,104 @@
+---
+import {Picture} from 'astro:assets';
+import {getRoutePath, type Locale} from '../../data/routes';
+import {
+  SUPPORT_COPY,
+  SUPPORT_METRICS,
+  SUPPORT_PHOTO,
+} from '../../data/home/support';
+
+interface Props {
+  locale: Locale;
+}
+
+const {locale} = Astro.props;
+const copy = SUPPORT_COPY[locale];
+const supportHref = getRoutePath('support', locale);
+---
+
+<section
+  class="grid gap-y-2xl grid-cols-full text-section-dark-text bg-deep-pine py-3xl sm:py-4xl overflow-hidden with-blurred-ellipse before:bottom-0 before:left-[-12.5%] before:rotate-45 before:scale-[1.5]"
+  data-section-name="support"
+  data-component-name="home-support-section"
+  data-mode="dark"
+  data-support-root
+>
+  <div class="container grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-x-gutter gap-y-xl items-center">
+    <div class="col-span-4 xs:col-span-4 md:col-span-6 col-start-1 flex flex-col gap-y-xl order-2 sm:col-span-4 sm:order-1 sm:h-full sm:pr-[7.5%] md:pr-0">
+      <div class="relative max-sm:aspect-[382/290] w-full sm:h-full with-blurred-ellipse before:top-0 before:right-[20%] before:rotate-45 before:scale-[1.5]">
+        <Picture
+          src={SUPPORT_PHOTO}
+          alt={copy.photoAlt}
+          formats={['avif', 'webp']}
+          widths={[200, 400, 600]}
+          sizes="(min-width: 640px) and (max-width: 899px) 37.5vw, (min-width: 1200px) and (max-width: 1599px) 25vw, (min-width: 1600px) 22.5vw, (max-width: 639px) 60vw"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+          data-support-prewarm-img
+          pictureAttributes={{
+            class:
+              'block absolute h-2/3 left-0 rounded-lg overflow-hidden w-3/5 sm:h-[70%] sm:-top-6 sm:max-w-3/4 md:h-3/5 md:-top-8 md:max-w-3/5 lg:h-3/4 lg:w-1/2 xl:left-10 xl:w-[45%]',
+          }}
+          class="size-full object-cover"
+        />
+
+        <div class="absolute bg-[#072720] border border-[#133B32] bottom-0 p-6 right-0 rounded-lg w-3/4 md:p-9 md:w-4/5 lg:w-3/4 xl:w-4/5">
+          <blockquote class="after:content-['”'] before:absolute before:content-['“'] before:-left-[0.4em] before:top-0 relative text-t4 tracking-[-0.02em]">
+            {copy.quote}
+          </blockquote>
+          <footer class="[&_a]:underline mt-4 text-sm md:mt-8 md:text-lg">
+            <p>{copy.author}</p>
+            <p>
+              {copy.authorRolePrefix}
+              <a
+                data-component-name="cta-hell-babes"
+                href={copy.companyHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.companyName}
+              </a>
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-span-4 xs:col-span-4 md:col-span-5 xs:col-start-1 md:col-start-8 flex flex-col gap-y-0 order-1 sm:col-span-4 sm:col-start-5 sm:order-2">
+      <div class="pb-xl">
+        <h3 class="richtext text-t3 mb-md">{copy.heading}</h3>
+        <p class="richtext text-body-base text-gray-b text-balance">
+          {copy.beforeLink}
+          <a data-component-name="cta-lending" href={supportHref}>
+            {copy.linkLabel}
+          </a>
+          {copy.afterLink}
+        </p>
+      </div>
+
+      <div class="pt-8 md:pt-12 space-y-lg" data-support-stats>
+        {SUPPORT_METRICS.map((metric, idx) => (
+          <div
+            data-support-stat-item
+            class="transition-[opacity,translate] motion-safe:opacity-0 motion-safe:translate-x-4"
+            style={`transition-delay: ${idx * 500}ms; transition-duration: 1000ms;`}
+          >
+            <div class="border-l-2 border-avocado pl-4 pb-0">
+              <p class="richtext text-t6 mb-xs text-pretty">
+                {metric.heading[locale]}
+              </p>
+              <p class="richtext text-body-base text-gray-b">
+                {metric.subhead[locale]}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/support';
+</script>

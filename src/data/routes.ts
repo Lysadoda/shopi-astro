@@ -51,6 +51,7 @@ export const ROUTES = {
   'legal-terms': { en: '/legal/terms/', pl: '/pl/prawne/warunki/' },
   'legal-privacy': { en: '/legal/privacy/', pl: '/pl/prawne/prywatnosc/' },
   sitemap: { en: '/sitemap/', pl: '/pl/mapa-strony/' },
+  support: { en: '/support/', pl: '/pl/wsparcie/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;
